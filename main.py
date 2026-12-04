@@ -22,7 +22,18 @@ PROTEIN 34 g: eggs 12 + yogurt 10 + feta 4 + bread 4 + spinach 2 + tomatoes 2 = 
 """
 
 
+def validate_recipe(text: str) -> None:
+    """Gate: the recipe must be valid UTF-8 and 1-1000 characters.
+
+    Raises ValueError with a clear message if the gate fails.
+    """
+    text.encode("utf-8")  # raises UnicodeEncodeError on invalid content
+    if not 1 <= len(text) <= 1000:
+        raise ValueError(f"recipe must be 1-1000 characters, got {len(text)}")
+
+
 def main() -> int:
+    validate_recipe(RECIPE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
